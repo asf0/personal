@@ -1,0 +1,216 @@
+Build split-screen README preview and editor
+
+Description:
+Create the main interface where users see their generated README in a split-screen view with live preview. The left side contains a markdown editor where users can edit the content, and the right side shows a live rendered preview using react-markdown. Users can regenerate the README or proceed to download/commit.
+
+User Experience: After the loading page completes, users land here to review and edit their AI-generated README before taking action (download or commit in Epic 4).
+
+Acceptance Criteria:
+Split-Screen Layout:
+
+
+Desktop view shows markdown editor on left, preview on right (50/50 split)
+
+Mobile view stacks editor above preview vertically
+
+Both panels are scrollable independently
+
+User can toggle between edit and preview on mobile
+Editor Functionality:
+
+
+Markdown editor displays the generated README content
+
+Editor supports multi-line text editing
+
+Changes in editor immediately update the preview
+Preview Functionality:
+
+
+Preview renders markdown using react-markdown
+
+GitHub-flavored markdown is supported (tables, code blocks, task lists)
+
+Code blocks have syntax highlighting
+
+Preview updates in real-time as user types
+Actions:
+
+
+"Regenerate" button allows users to generate a new README
+
+"Download" button is visible (functionality in Story 7)
+
+"Commit to GitHub" button is visible (functionality in Epic 4)
+
+Regenerate button shows loading state during API call
+
+Success/error messages display after regeneration
+Data Loading:
+
+
+Page retrieves README content from backend on mount
+
+Loading state shows while fetching README
+
+Error state displays if README cannot be loaded
+
+DA-130 Create preview page component
+
+Description 
+
+Create pages/PreviewPage.jsx 
+
+Add route to App.jsx for /preview
+
+DA-131 Build Split-Screen Layout - Create split-screen container
+
+Build main container with CSS Grid or Flexbox for 50/50 split layout
+
+DA-132 - Build Split-Screen Layout - Add editor panel (left side)
+
+Create left panel container for markdown editor
+
+
+DA - 133 Build Split-Screen Layout - Add preview panel (right side)
+
+
+Description
+
+
+Create right panel container for markdown preview
+
+
+DA 134 Build Split-Screen Layout - Make panels independently scrollable
+
+
+Add overflow-y-scroll to both panels so they scroll separately
+
+DA 135 Build Editor & Preview - Add markdown editor
+Implement Monaco editor for markdown editing with proper styling
+
+DA 136 Build Editor & Preview - Add live preview with react-markdown
+Install and integrate react-markdown to render markdown in preview panel
+
+DA 137 Build Editor & Preview - Add GitHub-flavored markdown support
+
+Install remark-gfm plugin and configure react-markdown to support tables, task lists, strikethrough
+
+DA 138 Build Editor & Preview - Add code syntax highlighting
+
+
+Description
+
+
+Configure react-markdown with syntax highlighting for code blocks
+
+DA 139 Build Editor & Preview - Connect editor to preview
+
+
+Update preview in real-time as user types in editor using React state
+
+DA 140 Data Loading - Fetch README on page load
+
+Get readme_id from navigation state or URL params
+
+Call GET /api/v1/readme/{readme_id}
+
+DA 141 Data Loading - Add loading state
+
+Show spinner or skeleton while fetching README from backend
+
+
+DA 142 Data Loading - Handle fetch errors
+
+Display error message if README cannot be loaded with "Return to Home" button
+
+DA 143 Data Loading - Populate editor with README
+
+Set editor content to fetched README markdown
+
+
+DA 144 Action Buttons - Add Regenerate button
+
+Create button with icon below editor or in header area
+
+DA 145 Action Buttons - Integrate regenerate API call
+
+Call POST /api/v1/readme/generate again with same repo URL on button click
+
+DA 146 Action Buttons - Add button loading state
+
+
+Show spinner and disable button during regeneration API call
+
+DA 147 Action Buttons - Update editor with new README
+
+Replace editor content with newly generated README on success
+
+da 148 Action Buttons - Handle regenerate errors
+
+
+Display error message if regeneration fails with option to try again
+
+DA 149 Action Buttons - Add "Commit to GitHub" button
+
+
+Create button next to Regenerate and Download (logic will be implemented in Epic 4)
+
+DA 150 Mobile Responsive - Add mobile breakpoint 
+
+
+Stack editor above preview vertically on screens < 768px
+Blocked by: Phase 2 Tasks 2-3 (panels must exist)
+
+Use CSS Media Queries with a mobile-first approach, applying base styles for small screens (stacking) and then using @media (min-width: ...) to add grid layouts and richer styles for larger devices (tablets, desktops). Key tools include min-width queries, fluid grids (Flexbox/CSS Grid), max-width: 100% for images, and a viewport meta tag in your HTML for proper scaling. 
+
+DA 151 Mobile Responsive - Test mobile usability
+Verify editor is easy to use on mobile devices (proper touch targets, keyboard)
+
+DA 152 Styling & Polish - Apply Tailwind styling
+
+Match Figma design with proper colors, borders, spacing
+
+DA 153   Styling & Polish - Style markdown editor
+Add proper font (monospace), padding, background color for 
+
+Da 154 Styling & Polish - Style preview panel
+
+
+Make preview look like GitHub README with proper typography and spacing
+
+DA 155 Styling & Polish - Add visual divider
+
+
+Create clear visual separation between editor and preview panels
+
+DA 156 Testing - Test markdown rendering
+
+Verify tables, code blocks, lists, links, images render correctly in preview
+
+DA 157 Testing - Test live editing
+
+Confirm preview updates in real-time as user types in editor
+
+DA 158 Testing - Test regenerate flow
+
+
+Verify Regenerate button calls API and updates editor with new content
+
+DA 159 Testing - Test data loading
+
+Confirm README loads correctly on page mount with loading state
+
+DA 160 Testing - Test error handling
+
+
+Verify error messages display for failed loads and failed regenerations
+
+DA 161 Testing - Test cross-browser compatibility
+
+Verify split-screen works in Chrome, Firefox, Safari
+
+DA 162 Testing - Test mobile responsiveness
+
+
+Check stacked layout and toggle functionality on devices < 768px

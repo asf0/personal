@@ -1,0 +1,17 @@
+[project]
+name = "python-projects"
+version = "0.1.0"
+description = "Root Python project environment"
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib>=3.10.8",
+    "numpy>=2.4.0",
+    "pandas>=3.1.1",
+    "pillow>=12.0.0",
+]
+
+[tool.uv]
+dev-dependencies = []
+
+[tool.uv.pip]
+index-url = "https://pypi.org/simple"

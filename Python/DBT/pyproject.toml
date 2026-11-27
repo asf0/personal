@@ -1,0 +1,9 @@
+[project]
+name = "dbt"
+version = "0.1.0"
+description = "SQLite, PostgreSQL and Redis transaction exercises"
+requires-python = ">=3.14"
+dependencies = [
+    "psycopg2-binary>=2.9.13",
+    "redis>=8.2.0",
+]
